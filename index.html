@@ -69,9 +69,9 @@ function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelR
 addEventListener('resize',fit);fit();
 
 // ===== BATTLE LEVEL TEMPLATES =====
-const TH={a:{hi:['#677285','#4f5a6a'],sd:['#38414e','#242b35']},r:{hi:['#7a6a5a','#5a4a3d'],sd:['#4a3b30','#2c231c']},t:{hi:['#5f7f84','#46666b'],sd:['#2f4a4e','#1f3336']},v:{hi:['#6c5f88','#4f4570'],sd:['#3a3254','#262038']}};
+const TH={a:{hi:["#677285","#4f5a6a"],sd:["#38414e","#242b35"]},r:{hi:["#7a6a5a","#5a4a3d"],sd:["#4a3b30","#2c231c"]},t:{hi:["#5f7f84","#46666b"],sd:["#2f4a4e","#1f3336"]},v:{hi:["#6c5f88","#d357fe"],sd:["#450d59","#262038"]}};
 const TP={
- a:{path:[[0,1],[6,1],[6,4],[1,4],[1,7],[7,7]],hi:[[1,2,5,3],[2,5,7,6]]},
+ a:{path:[[0,0],[2,0],[2,4],[4,4],[4,0],[7,0],[7,2],[6,2],[6,4],[7,4],[7,7],[5,7],[5,4],[1,4],[1,7],[3,7],[3,8]],hi:[[7,3,7,3],[5,2,5,2],[5,1,5,1],[6,1,6,1],[6,5,6,5],[6,6,6,6],[3,0,3,0],[3,1,3,1],[0,3,0,3],[1,3,1,3],[0,2,0,2],[1,2,1,2],[2,5,2,5],[3,5,3,5],[3,6,3,6],[2,6,2,6],[4,5,4,5],[5,8,5,8],[7,8,7,8],[6,8,6,8],[1,8,1,8],[0,8,0,8],[0,7,0,7],[0,6,0,6]]},
  b:{path:[[0,7],[5,7],[5,4],[2,4],[2,1],[7,1]],hi:[[0,5,4,6],[3,2,5,3],[6,3,7,6]]},
  c:{path:[[7,0],[7,3],[3,3],[3,6],[7,6],[7,8]],hi:[[4,0,6,2],[0,2,2,6],[4,4,6,5]]},
  d:{path:[[0,0],[3,0],[3,3],[0,3],[0,6],[7,6]],hi:[[1,1,2,2],[4,1,7,2],[4,3,7,5],[1,4,2,5]]},
@@ -106,24 +106,22 @@ const ND100=[
  {id:'X',name:'Echo Ridge',x:0,y:0,nb:[14,21,27],tp:'e',th:'t',n:52,hm:2.3,gap:1.5},
  {id:'Y',name:'Slag Heap',x:0,y:0,nb:[21],tp:'a',th:'r',n:54,hm:2.4,gap:1.5},
  {id:'Z',name:'Cold Station',x:0,y:0,nb:[22,28],tp:'b',th:'v',n:56,hm:2.5,gap:1.5},
- {id:'a',name:'Outer Depot',x:0,y:0,nb:[29,34],tp:'c',th:'a',n:58,hm:2.6,gap:1.4},
+ {id:'a',name:'Outer Depot',x:0,y:0,nb:[29],tp:'c',th:'a',n:58,hm:2.6,gap:1.4},
  {id:'b',name:'Burn Pit',x:0,y:0,nb:[23,30,33],tp:'d',th:'r',n:60,hm:2.7,gap:1.4},
  {id:'c',name:'Archive',x:0,y:0,nb:[25,31],tp:'e',th:'v',n:62,hm:2.8,gap:1.4},
  {id:'d',name:'Old Market',x:0,y:0,nb:[26,31],tp:'a',th:'t',n:64,hm:2.9,gap:1.4},
  {id:'e',name:'Ash Flats',x:0,y:0,nb:[27],tp:'b',th:'r',n:66,hm:3,gap:1.3},
- {id:'f',name:'Deep Station',x:0,y:0,nb:[28,29,35],tp:'c',th:'v',n:68,hm:3.1,gap:1.3},
- {id:'g',name:'Supply Drop',x:0,y:0,nb:[35],tp:'e',th:'v',n:50,hm:1.3,gap:2.1},
+ {id:'f',name:'Deep Station',x:0,y:0,nb:[28,29,34],tp:'c',th:'v',n:68,hm:3.1,gap:1.3},
+ {id:'g',name:'Supply Drop',x:0,y:0,nb:[34],tp:'e',th:'v',n:50,hm:1.3,gap:2.1},
  {id:'h',name:'GPS Lab',x:0,y:0,nb:[27],tp:'e',th:'t',n:70,hm:1.3,gap:2.1},
- {id:'i',name:'Sector 43',x:0,y:0,nb:[26],tp:'b',th:'t',n:76,hm:1.2,gap:2},
- {id:'j',name:'Citadel',x:0,y:0,nb:[31,32],tp:'e',th:'v',n:80,hm:3.4,gap:1.3},
+ {id:'i',name:'Citadel',x:0,y:0,nb:[31,32],tp:'a',th:'v',n:80,hm:3.4,gap:1.3},
  // OUTLIER SECTORS (area 2): not linked to the map, only the GPS Lab location finder can reveal them
  {id:'o1',name:'Broken Down tunnel ',x:0,y:0,nb:[],tp:'a',th:'a',n:58,hm:2.2,gap:1.6,out:1},
  {id:'o2',name:'Old Cargo Post',x:0,y:0,nb:[],tp:'b',th:'a',n:62,hm:2.4,gap:1.5,out:1},
  {id:'o3',name:'Supply depot ',x:0,y:0,nb:[],tp:'c',th:'a',n:60,hm:2.3,gap:1.5,out:1},
  {id:'o4',name:'Garbage Treatment Plant ',x:0,y:0,nb:[],tp:'d',th:'r',n:66,hm:2.6,gap:1.4,out:1},
  {id:'o5',name:'Old Supply unit ',x:0,y:0,nb:[],tp:'e',th:'r',n:70,hm:2.8,gap:1.4,out:1},
- {id:'o6',name:'Abandoned Mine',x:0,y:0,nb:[],tp:'d',th:'r',n:74,hm:3,gap:1.3,out:1},
- {id:'k',name:'Sector 42',x:0,y:0,nb:[],tp:'a',th:'a',n:30,hm:1.2,gap:2,out:1}];
+ {id:'o6',name:'Abandoned Mine',x:0,y:0,nb:[],tp:'d',th:'r',n:74,hm:3,gap:1.3,out:1}];
 let ND=ND100,BOSS=11;const isOut=i=>!!(ND[i]&&ND[i].out),NMAIN=ND100.filter(d=>!d.out).length;
 const LV=ND.map(d=>({name:d.name,path:TP[d.tp].path,hi:TP[d.tp].hi,dp:12,n:d.n,gap:d.gap,hm:d.hm,so:3,bg:d.bg||8,th:TH[d.th]}));
 const MAPC=document.createElement('canvas');
@@ -1116,9 +1114,9 @@ function strongTap(x,y){
 const PS100=[[0,330],[-30,-110],[-340,320],[-190,250],[150,200],[50,60],[-280,-130],[70,-470],[330,380],
  [450,-150],[440,-390],[150,-720],[-500,-40],[270,30],[-290,-480],[-70,-300],[380,-610],[-520,250],
  [-190,410],[640,380],[500,290],[-40,-930],[360,-900],[-300,-850],[-250,-1020],[480,-1100],[700,-1350],
- [-500,-980],[320,-1280],[450,-1470],[-690,-850],[150,-1450],[-220,-1560],[-470,-1200],[730,-1130],[40,-1630],
- [-720,-560],[760,-560],[740,-820],[-760,-1230],[620,-1640],[-600,-1620],[-20,-1210]];
-const WB100=[-650,-850,770,660],WBX=[-890,-1770,910,680];
+ [-500,-980],[320,-1280],[450,-1470],[-690,-850],[150,-1450],[-220,-1560],[-470,-1200],[40,-1630],[-720,-560],
+ [760,-560],[740,-820],[-760,-1230],[620,-1640],[-600,-1620]];
+const WB100=[-650,-850,770,660],WBX=[-890,-1770,910,660];
 const mkEG=nd=>{const s=new Set(),o=[];nd.forEach((d,i)=>d.nb.forEach(j=>{const a=Math.min(i,j),b=Math.max(i,j),q=a*64+b;if(!s.has(q)){s.add(q);o.push([a,b])}}));return o};
 const EG100=mkEG(ND100);
 const cleared=i=>SAVE.cl.includes(i),BASEN=21,expOn=()=>!!SAVE.ex||ND.slice(0,BASEN).every((d,j)=>SAVE.cl.includes(j)),avail=i=>!cleared(i)&&(i<BASEN||expOn())&&(isOut(i)?SAVE.ol.includes(i):ND[i].nb.some(cleared)||(i==0&&!SAVE.cl.length)),shown=i=>cleared(i)||avail(i)||SAVE.ov.includes(i)||SAVE.sn.includes(i);
@@ -1182,7 +1180,7 @@ function mapAct(a,x,y){if(a=='info'){infoOpen(MSEL);return}if(a=='gps'){gpsScan(
 
 
 // ===== BASE BUILDING =====
-const BROLE={1:'c',2:'m',4:'m',6:'r',8:'m',10:'r',13:'r',19:'c',21:'m',22:'c',25:'r',27:'m',31:'r',32:'c',33:'g',34:'m'};
+const BROLE={1:'c',2:'m',4:'m',6:'r',8:'m',10:'r',13:'r',19:'c',21:'m',22:'c',25:'r',27:'m',31:'r',32:'c',33:'g'};
 const BNAME={m:'SALVAGE LINE',c:'SUPPLY CACHE',r:'RESEARCH LAB',g:'GPS LAB'},BCOL={m:'#3fd0b0',c:'#ffd35c',r:'#c27bff',g:'#5ad7ff'};
 const BMAXLV=3,BCAP=240;
 const bsOk=i=>ND===ND100&&BROLE[i]!=null&&SAVE.cl.includes(i);
